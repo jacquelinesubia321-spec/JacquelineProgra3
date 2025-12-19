@@ -1,0 +1,71 @@
+#include <iostream>
+#include <string>
+
+// --- Clases Base Abstractas (Interfaces) ---
+
+// Contrato para cualquier mamífero
+class Mamifero {
+public:
+// Función virtual pura: obliga a las clases derivadas a implementarla
+virtual void amamantar() const = 0;
+
+// Es crucial tener un destructor virtual en una clase base polimórfica
+virtual ~Mamifero() { std::cout << "- Un mamífero deja de existir." << std::endl; }
+};
+
+// Contrato para cualquier animal ovíparo
+class AnimalOviparo {
+public:
+virtual void ponerHuevo() const = 0;
+virtual ~AnimalOviparo() { std::cout << "- Un ovíparo deja de existir." << std::endl; }
+};
+
+// Contrato para cualquier animal acuático
+class AnimalAcuatico {
+public:
+virtual void nadar() const = 0;
+virtual ~AnimalAcuatico() { std::cout << "- Un animal acuático deja de existir." << std::endl; }
+};
+
+// --- Clase Derivada Concreta ---
+
+// Ornitorrinco hereda de las tres clases base abstractas
+class Ornitorrinco : public Mamifero, public AnimalOviparo, public AnimalAcuatico {
+public:
+Ornitorrinco() {
+std::cout << "¡Ha nacido un Ornitorrinco!" << std::endl;
+}
+
+// Implementación del contrato de Mamifero
+void amamantar() const override {
+std::cout << "El ornitorrinco está amamantando a sus crías." << std::endl;
+}
+
+// Implementación del contrato de AnimalOviparo
+void ponerHuevo() const override {
+std::cout << "El ornitorrinco ha puesto un huevo." << std::endl;
+}
+
+// Implementación del contrato de AnimalAcuatico
+void nadar() const override {
+std::cout << "El ornitorrinco nada ágilmente en el agua." << std::endl;
+}
+
+~Ornitorrinco() {
+std::cout << "Un Ornitorrinco ha completado su ciclo." << std::endl;
+}
+};
+
+int main() {
+std::cout << "--- Creando a nuestro peculiar amigo ---" << std::endl;
+Ornitorrinco perry;
+
+std::cout << "\n--- Mostrando sus habilidades ---" << std::endl;
+perry.amamantar();
+perry.ponerHuevo();
+perry.nadar();
+
+std::cout << "\n--- El programa va a finalizar ---" << std::endl;
+
+return 0;
+}
